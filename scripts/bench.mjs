@@ -1,0 +1,10 @@
+import { performance } from 'node:perf_hooks';
+import { mergeConfig } from '../dist/index.mjs';
+const base = JSON.stringify(Object.fromEntries(Array.from({ length: 50 }, (_, i) => [`key_${i}`, `v${i}`])));
+const ours = JSON.stringify({ ...JSON.parse(base), key_ours: 'added' });
+const theirs = JSON.stringify({ ...JSON.parse(base), key_theirs: 'added' });
+const iterations = 2000;
+const start = performance.now();
+for (let i = 0; i < iterations; i += 1) mergeConfig('locales/en.json', base, ours, theirs);
+const elapsedMs = performance.now() - start;
+console.log(JSON.stringify({ workload: '50-key i18n 3-way merge x 2000 runs', elapsedMs: Number(elapsedMs.toFixed(2)), mergesPerSec: Math.round((iterations / elapsedMs) * 1000) }, null, 2));

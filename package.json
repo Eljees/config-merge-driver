@@ -1,0 +1,17 @@
+{
+  "name": "config-merge-driver",
+  "version": "1.0.0",
+  "description": "Deterministic zero-dependency structural Git 3-way merge driver for JSON, YAML, i18n, and lockfile sections.",
+  "type": "module", "license": "MIT", "author": "TDW-123",
+  "bin": { "config-merge-driver": "./dist/cli.mjs" },
+  "main": "./dist/index.cjs", "module": "./dist/index.mjs", "types": "./dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.mjs", "require": "./dist/index.cjs" } },
+  "files": ["dist", "README.md", "LICENSE"], "engines": { "node": ">=20.0.0" },
+  "keywords": ["git", "merge-driver", "json", "yaml", "i18n", "devtools", "typescript", "zero-dependency"],
+  "repository": { "type": "git", "url": "git+https://github.com/TDW-123/config-merge-driver.git" },
+  "homepage": "https://github.com/TDW-123/config-merge-driver#readme",
+  "bugs": { "url": "https://github.com/TDW-123/config-merge-driver/issues" },
+  "scripts": { "build": "node scripts/build.mjs", "typecheck": "tsc --noEmit", "test": "node --test tests/*.test.mjs", "bench": "node scripts/bench.mjs" },
+  "dependencies": {},
+  "devDependencies": { "@types/node": "^22.10.0", "esbuild": "^0.25.0", "typescript": "^5.7.0" }
+}
